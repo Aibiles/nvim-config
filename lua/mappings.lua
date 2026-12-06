@@ -64,3 +64,15 @@ map("n", "<Up>", function()
   if dap_enabled() then require("dap").restart_frame() return "" end
   return "k"
 end, { expr = true, desc = "Restart frame / k" })
+
+-- ========================================
+-- Java keymaps (nvim-java)
+-- ========================================
+map("n", "<leader>jr", "<cmd>JavaRunnerRunMain<CR>", { desc = "Java run main" })
+map("n", "<leader>jR", "<cmd>JavaRunnerStopMain<CR>", { desc = "Java stop main" })
+map("n", "<leader>jl", "<cmd>JavaRunnerToggleLogs<CR>", { desc = "Java toggle logs" })
+map("n", "<leader>jt", "<cmd>JavaTestRunCurrentClass<CR>", { desc = "Java test class" })
+map("n", "<leader>jm", "<cmd>JavaTestRunCurrentMethod<CR>", { desc = "Java test method" })
+map("n", "<leader>jT", "<cmd>JavaTestRunAllTests<CR>", { desc = "Java test all" })
+map("n", "<leader>jb", "<cmd>JavaBuildBuildWorkspace<CR>", { desc = "Java build workspace" })
+map("n", "<leader>jp", "<cmd>JavaProfile<CR>", { desc = "Java profiles" })

@@ -135,6 +135,11 @@ vim.lsp.config("lua_ls", { -- nvim 0.11
 -- lspconfig.sqls.setup({ -- pre nvim 0.11
 vim.lsp.config("sqls", { -- nvim 0.11
     on_attach = on_attach,
-    on_init = on_init,
+    on_init = function(client, initialize_result)
+        on_init(client, initialize_result)
+        -- Use sql-formatter instead of the sqls formatter.
+        client.server_capabilities.documentFormattingProvider = false
+        client.server_capabilities.documentRangeFormattingProvider = false
+    end,
     capabilities = capabilities,
 })

@@ -2,15 +2,35 @@ return {
     {
         "nvim-treesitter/nvim-treesitter",
         event = { "BufReadPre", "BufNewFile" },
-        config = function()
-            require "configs.treesitter"
+        opts = function()
+            require "nvchad.configs.treesitter"
+            return require "configs.treesitter"
+        end,
+        config = function(_, opts)
+            local treesitter = require("nvim-treesitter")
+            treesitter.install(opts.ensure_installed)
+
+            vim.api.nvim_create_autocmd("FileType", {
+                group = vim.api.nvim_create_augroup("TreesitterIndent", { clear = true }),
+                callback = function(event)
+                    local language = vim.treesitter.language.get_lang(event.match)
+                    if not language or language == "sql" or not vim.tbl_contains(opts.ensure_installed, language) then
+                        return
+                    end
+
+                    local ok, query = pcall(vim.treesitter.query.get, language, "indents")
+                    if ok and query then
+                        vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    end
+                end,
+            })
         end,
     },
     {
         "stevearc/conform.nvim",
         event = "BufWritePre",
         config = function()
-            require "configs.conform"
+            require("conform").setup(require("configs.conform"))
         end,
     },
     {

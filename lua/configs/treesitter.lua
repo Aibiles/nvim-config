@@ -1,4 +1,4 @@
-local options = {
+return {
     ensure_installed = {
         "bash",
         "c",
@@ -11,11 +11,13 @@ local options = {
         -- "gotmpl",
         -- "gowork",
         -- "haskell",
+        "java",
         "lua",
         "luadoc",
         "make",
         "markdown",
         "markdown_inline",
+        "mermaid",
         -- "odin",
         "printf",
         "python",
@@ -25,13 +27,4 @@ local options = {
         "vimdoc",
         "yaml",
     },
-
-    highlight = {
-        enable = true,
-        use_languagetree = true,
-    },
-
-    indent = { enable = true },
 }
-
-require("nvim-treesitter").setup(options)
